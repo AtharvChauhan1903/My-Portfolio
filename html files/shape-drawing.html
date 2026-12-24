@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Draw a circle, square, or line freehand and see how accurately you shaped it.">
+    <title>Draw the Shape | Atharv Chauhan</title>
+    <link rel="stylesheet" href="../css files/pages.css">
+    <link rel="stylesheet" href="../css files/shape-drawing.css">
+</head>
+<body>
+    <header>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Skills.html">Skills</a>
+            <a href="project.html">Projects</a>
+            <a href="Education.html">Education</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="shape-page">
+        <section class="shape-hero" aria-labelledby="page-title">
+            <p class="shape-eyebrow">A little test of your steady hand</p>
+            <h1 id="page-title">Draw the shape.</h1>
+            <p>Choose a shape and draw it freehand. Lift your finger or release the mouse to see your score.</p>
+        </section>
+
+        <section class="shape-card" aria-label="Shape drawing game">
+            <div class="shape-toolbar">
+                <div class="shape-controls">
+                    <label for="shape-select">
+                        <span>Choose your shape</span>
+                        <select id="shape-select">
+                            <option value="circle">Circle</option>
+                            <option value="square">Square</option>
+                            <option value="line">Line</option>
+                        </select>
+                    </label>
+                    <label for="pen-color">
+                        <span>Pen color</span>
+                        <input id="pen-color" type="color" value="#0f766e">
+                    </label>
+                </div>
+                <p id="shape-status" role="status" aria-live="polite">Draw your chosen shape in one stroke. Lift to see your score.</p>
+            </div>
+
+            <p id="drawing-instructions" class="drawing-instructions">Draw anywhere in the empty area with your mouse, trackpad, or finger. Use one continuous stroke; lifting ends your attempt. Choose a pen color before you start.</p>
+            <canvas
+                id="drawing-canvas"
+                aria-label="Blank interactive drawing area. Draw the selected shape with a mouse, trackpad, or finger."
+                aria-describedby="drawing-instructions"
+            ></canvas>
+        </section>
+
+        <section id="shape-results" class="shape-results" aria-labelledby="results-title" hidden>
+            <div>
+                <p class="shape-eyebrow">Your result</p>
+                <h2 id="results-title">Your drawing score</h2>
+                <p id="result-message"></p>
+            </div>
+            <strong class="shape-score" aria-label="Accuracy percentage"><span id="result-score">0.00</span><small>%</small></strong>
+            <button id="retry-drawing" class="shape-button" type="button">Retry</button>
+        </section>
+    </main>
+
+    <footer class="shape-footer">
+        <a href="project.html">Back to Projects</a>
+        <span>One smooth stroke, then lift to see your result.</span>
+    </footer>
+    <script src="../javascript files/shape-drawing.js"></script>
+</body>
+</html>

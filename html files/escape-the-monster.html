@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Escape the monster in a randomized maze. Find the exit before the monster catches you.">
+    <title>Escape the Monster | Atharv Chauhan</title>
+    <link rel="stylesheet" href="../css files/pages.css">
+    <link rel="stylesheet" href="../css files/escape-the-monster.css">
+</head>
+<body>
+    <header>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Skills.html">Skills</a>
+            <a href="project.html">Projects</a>
+            <a href="Education.html">Education</a>
+            <a href="Contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="escape-page">
+        <section class="escape-hero" aria-labelledby="page-title">
+            <p class="escape-eyebrow">A randomized maze of pursuit</p>
+            <h1 id="page-title">Escape the Monster</h1>
+            <p>Reach the glowing exit without letting the monster catch you. You move one tile; it moves up to two.</p>
+        </section>
+
+        <section id="escape-game" class="escape-game" aria-label="Escape the Monster game">
+            <div class="game-toolbar">
+                <div class="game-stats" aria-label="Game progress">
+                    <p>Level <strong id="level-number">1</strong></p>
+                    <p>Win streak <strong id="win-streak">0</strong></p>
+                </div>
+                <div class="game-actions">
+                    <button id="retry-game" class="game-button game-button-secondary" type="button">Retry map</button>
+                    <button id="sound-toggle" class="game-button game-button-secondary" type="button" aria-pressed="true">Sound: on</button>
+                    <button id="fullscreen-game" class="game-button" type="button">Full screen</button>
+                </div>
+            </div>
+
+            <p id="game-status" class="game-status" role="status" aria-live="polite">Use the arrow keys or click an adjacent tile to move.</p>
+            <p id="audio-status" class="audio-status" aria-live="polite">Sound is on. Audio cues start after your first move.</p>
+            <p id="game-instructions" class="game-instructions">You are the teal player. The orange monster chases you after each move. On desktop, use WASD or the arrow keys; on mobile, swipe in a direction or tap an adjacent tile. Sound cues get faster as the monster gets closer; use the sound button to mute them. Creator debug: long-press the exit to reveal the solution.</p>
+            <div id="game-board" class="game-board" role="grid" aria-label="Randomized maze. Use arrow keys to move." aria-describedby="game-instructions" tabindex="0"></div>
+            <div class="game-legend" aria-hidden="true">
+                <span><i class="legend-player"></i>You</span>
+                <span><i class="legend-monster"></i>Monster</span>
+                <span><i class="legend-exit"></i>Exit</span>
+                <span><i class="legend-wall"></i>Wall</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="escape-footer">
+        <a href="project.html">Back to Projects</a>
+        <span>Every new level has a checked, solvable route.</span>
+    </footer>
+    <script src="../javascript files/escape-the-monster.js"></script>
+</body>
+</html>

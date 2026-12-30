@@ -1,0 +1,362 @@
+:root {
+    --escape-ink: #183149;
+    --escape-muted: #63798c;
+    --escape-accent: #087e78;
+    --escape-border: rgba(42, 70, 94, 0.18);
+}
+
+body {
+    color: var(--escape-ink);
+    background:
+        radial-gradient(circle at 12% 12%, rgba(251, 191, 36, 0.2), transparent 28rem),
+        radial-gradient(circle at 88% 24%, rgba(45, 212, 191, 0.2), transparent 27rem),
+        linear-gradient(145deg, #eaf2fb, #e9f7f2 58%, #f6f0e8);
+}
+
+.escape-page {
+    width: min(100% - 2rem, 980px);
+    margin: 3rem auto 4rem;
+}
+
+.escape-hero {
+    margin-bottom: 1.75rem;
+}
+
+.escape-eyebrow {
+    color: var(--escape-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.escape-hero h1 {
+    margin: 0.65rem 0 0.8rem;
+    color: #19334d;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+}
+
+.escape-hero > p:last-child {
+    max-width: 42rem;
+    color: var(--escape-muted);
+}
+
+.escape-game {
+    padding: clamp(0.85rem, 3vw, 1.5rem);
+    color: var(--escape-ink);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 248, 252, 0.96));
+    border: 1px solid var(--escape-border);
+    border-radius: 1rem;
+    box-shadow: 0 18px 45px rgba(27, 50, 75, 0.14);
+}
+
+.game-toolbar,
+.game-actions,
+.game-stats,
+.game-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+}
+
+.game-toolbar {
+    justify-content: space-between;
+}
+
+.game-stats p {
+    color: var(--escape-muted);
+    font-size: 0.9rem;
+}
+
+.game-stats strong {
+    margin-left: 0.2rem;
+    color: var(--escape-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.game-actions {
+    justify-content: flex-end;
+}
+
+.game-button {
+    min-height: 2.7rem;
+    padding: 0.55rem 0.9rem;
+    color: #ffffff;
+    background: var(--escape-accent);
+    border: 1px solid var(--escape-accent);
+    border-radius: 0.55rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.game-button-secondary {
+    color: var(--escape-ink);
+    background: #ffffff;
+    border-color: var(--escape-border);
+}
+
+.game-button:hover {
+    transform: translateY(-1px);
+}
+
+.game-button:focus-visible,
+.game-board:focus-visible {
+    outline: 3px solid rgba(8, 126, 120, 0.45);
+    outline-offset: 3px;
+}
+
+.game-status {
+    min-height: 1.6rem;
+    margin: 1rem 0 0.2rem;
+    color: var(--escape-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.audio-status {
+    min-height: 1.2rem;
+    margin: 0.1rem 0 0.4rem;
+    color: var(--escape-muted);
+    font-size: 0.75rem;
+}
+
+.game-instructions {
+    margin-bottom: 0.75rem;
+    color: var(--escape-muted);
+    font-size: 0.8rem;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: clamp(2px, 0.5vw, 5px);
+    width: 100%;
+    max-height: min(66vh, 680px);
+    padding: clamp(0.35rem, 1.5vw, 0.75rem);
+    overflow: auto;
+    background: #dce8ed;
+    border: 1px solid rgba(42, 70, 94, 0.16);
+    border-radius: 0.75rem;
+    touch-action: none;
+}
+
+.maze-row {
+    display: contents;
+}
+
+.maze-cell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #fbfdfd;
+    border: 1px solid rgba(42, 70, 94, 0.07);
+    border-radius: clamp(3px, 0.6vw, 8px);
+    color: transparent;
+    font-size: clamp(0.52rem, 2vw, 1.15rem);
+    line-height: 1;
+    user-select: none;
+}
+
+.maze-cell.wall {
+    background: #30495e;
+    border-color: #30495e;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.maze-cell.player {
+    background: #fbfdfd;
+}
+
+.maze-cell.monster {
+    background: #fbfdfd;
+}
+
+.maze-cell.exit {
+    background: #fbfdfd;
+}
+
+.maze-cell.solution {
+    background: #ffe58a;
+    border-color: #e7ad18;
+    box-shadow: 0 0 0 2px rgba(231, 173, 24, 0.24);
+    animation: solution-flash 0.3s ease-out;
+}
+
+.maze-cell.player::before,
+.maze-cell.monster::before,
+.maze-cell.exit::before {
+    width: 68%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    content: '';
+}
+
+.maze-cell.player::before {
+    background: #07847d;
+    box-shadow: 0 0 0 2px rgba(7, 132, 125, 0.18), 0 0 16px rgba(7, 132, 125, 0.3);
+}
+
+.maze-cell.monster::before {
+    background: #e66a3d;
+    box-shadow: 0 0 0 2px rgba(230, 106, 61, 0.16), 0 0 16px rgba(230, 106, 61, 0.28);
+}
+
+.maze-cell.exit::before {
+    width: 52%;
+    background: #61bc7b;
+    box-shadow: 0 0 0 3px rgba(97, 188, 123, 0.2), 0 0 15px rgba(97, 188, 123, 0.55);
+}
+
+.maze-cell.caught::before {
+    background: linear-gradient(135deg, #07847d 0 48%, #e66a3d 52% 100%);
+    box-shadow: 0 0 0 3px rgba(230, 106, 61, 0.35), 0 0 18px rgba(230, 106, 61, 0.55);
+    animation: caught-flash 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes caught-flash {
+    to {
+        transform: scale(0.78);
+    }
+}
+
+@keyframes solution-flash {
+    from {
+        background: #fff8d8;
+        transform: scale(0.88);
+    }
+    to {
+        background: #ffe58a;
+        transform: scale(1);
+    }
+}
+
+.game-legend {
+    justify-content: center;
+    gap: 0.65rem 1.4rem;
+    margin-top: 0.9rem;
+    color: var(--escape-muted);
+    font-size: 0.78rem;
+}
+
+.game-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.game-legend i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+}
+
+.game-legend .legend-player {
+    background: #07847d;
+    border-radius: 50%;
+}
+
+.game-legend .legend-monster {
+    background: #e66a3d;
+    border-radius: 50%;
+}
+
+.game-legend .legend-exit {
+    background: #61bc7b;
+    border-radius: 50%;
+}
+
+.game-legend .legend-wall {
+    background: #30495e;
+}
+
+.escape-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100% - 2rem, 980px);
+    margin: 0 auto;
+    padding: 1.5rem 0 2rem;
+    color: var(--escape-muted);
+    background: transparent;
+    border-top: 1px solid var(--escape-border);
+    font-size: 0.85rem;
+}
+
+.escape-footer a {
+    color: var(--escape-accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.escape-game:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    padding: min(3vw, 2rem);
+    overflow: auto;
+    background: linear-gradient(145deg, #eaf2fb, #e9f7f2 58%, #f6f0e8);
+    border: 0;
+    border-radius: 0;
+}
+
+.escape-game:fullscreen .game-board {
+    width: min(100%, 1100px);
+    max-height: calc(100vh - 12rem);
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    .escape-page {
+        width: min(100% - 1.25rem, 980px);
+        margin-top: 2rem;
+    }
+
+    .game-toolbar {
+        align-items: flex-start;
+    }
+
+    .game-stats {
+        width: 100%;
+    }
+
+    .game-actions {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .game-board {
+        max-height: 58vh;
+    }
+
+    .escape-footer {
+        width: min(100% - 1.25rem, 980px);
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-button {
+        transition: none;
+    }
+
+    .maze-cell.caught::before {
+        animation: none;
+    }
+
+    .maze-cell.solution {
+        animation: none;
+    }
+}
